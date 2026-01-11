@@ -1,0 +1,78 @@
+@page "/worship"
+
+<div class="page-container">
+
+    <div class="page-header">
+        <h2 class="page-title">Worship</h2>
+        <div class="page-subtitle">Select a category to watch</div>
+    </div>
+
+    <div class="segmented-control">
+        <button class="segment-btn @(activeTab == 1 ? "active" : "")"
+                @onclick="() => SetTab(1)">
+            Worship
+        </button>
+
+        <button class="segment-btn @(activeTab == 2 ? "active" : "")"
+                @onclick="() => SetTab(2)">
+            Sermons
+        </button>
+
+    </div>
+
+    <div class="media-card">
+        <div class="video-wrapper">
+            <iframe src="@currentSrc"
+                    frameborder="0"
+                    allowfullscreen>
+            </iframe>
+        </div>
+
+        <div style="padding:1rem; text-align:center; color:var(--text-muted); font-size:0.9rem;">
+            Now Playing: <strong>@GetCategoryName(activeTab)</strong>
+        </div>
+    </div>
+
+</div>
+
+@code {
+    private int activeTab = 1;
+
+    // Default starting video
+    private string currentSrc = "https://www.youtube.com/embed/videoseries?list=PL4rXWom6XpZFm_KEqz3ioXW1FNv7h0wTB";
+
+    protected override void OnInitialized()
+    {
+        // Ensure correct video is loaded on start
+        UpdateSrc();
+    }
+
+    // This method handles the logic when a tab is clicked
+    void SetTab(int tab)
+    {
+        activeTab = tab;
+        UpdateSrc(); // <--- This forces the URL to change
+    }
+
+    void UpdateSrc()
+    {
+        if (activeTab == 1)
+        {
+            // Weekly Playlist
+            currentSrc = "https://www.youtube.com/embed/videoseries?list=PL4rXWom6XpZFm_KEqz3ioXW1FNv7h0wTB";
+        }
+        else
+        {
+            // Sermons (Currently sharing the same link per your request)
+            currentSrc = "https://www.youtube.com/embed/videoseries?list=PL4rXWom6XpZEXdP5dBCdsukeerJ6_mOnv";
+        }
+    }
+
+    // Helper just for the display text below the video
+    string GetCategoryName(int tab) => tab switch
+    {
+        1 => "Worship",
+        2 => "Sermon",
+        _ => "Worship"
+    };
+}

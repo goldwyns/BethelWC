@@ -1,0 +1,71 @@
+﻿@page "/prayer-points"
+@inject FirebaseService Db
+
+<div class="page-container">
+
+    <div class="page-header">
+        <h2 class="page-title">Prayer Requests</h2>
+        <div class="page-subtitle">Interceding together in faith</div>
+    </div>
+
+    @if (loading)
+    {
+        <div class="spinner"></div>
+    }
+    else if (prayers.Count == 0)
+    {
+        <div style="text-align:center; margin-top:3rem;">
+            <span style="font-size: 3rem; opacity:0.5;">🕊️</span>
+            <p class="text-muted mt-3">No active prayer points at this time.</p>
+        </div>
+    }
+    else
+    {
+        @foreach (var p in prayers)
+        {
+            <div class="prayer-card">
+                <div class="prayer-header">
+                    <div class="prayer-icon">🙏</div>
+                    <h4 class="prayer-title">@p.Title</h4>
+                </div>
+
+                <div class="prayer-body">
+                    <p class="prayer-text">@p.Description</p>
+                </div>
+
+                <div class="prayer-footer">
+                    <span class="text-muted" style="font-size:0.75rem;">
+                        Posted: @p.DatePosted.ToString("MMM dd")
+                    </span>
+                    <span class="amen-badge">LET US PRAY</span>
+                </div>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    private List<MinistryPost> prayers = new();
+    private bool loading = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var posts = await Db.GetPostsAsync();
+
+            prayers = posts
+                .Where(p => p.Type == "prayer")
+                .OrderByDescending(p => p.DatePosted)
+                .ToList();
+        }
+        catch
+        {
+            prayers = new();
+        }
+        finally
+        {
+            loading = false;
+        }
+    }
+}

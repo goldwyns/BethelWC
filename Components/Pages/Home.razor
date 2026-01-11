@@ -1,0 +1,109 @@
+﻿@page "/"
+@inject FirebaseService Db
+
+<div class="page-container">
+
+    <div class="hero-header" style="display: flex; align-items: center; justify-content: center; gap: 15px;">
+    
+    <img src="/images/logo.png" 
+         alt="Bethel Logo" 
+         style="width: 55px; height: 55px; border-radius: 12px; object-fit: cover; background: rgba(255,255,255,0.2);" />
+
+    <div style="text-align: left;">
+        <h1 class="hero-title" style="margin:0; line-height: 1.1;">Bethel Worship Centre</h1>
+        <div class="hero-subtitle" style="margin-top: 2px;">Madurai</div>
+    </div>
+
+</div>
+
+    @if (announcementsLoaded && announcements.Count > 0)
+    {
+        <div class="announcement-box">
+            <div class="static-icon">📢</div>
+
+            <div class="ticker-container">
+                <div class="ticker-text">
+                    @foreach (var a in announcements)
+                    {
+                        <span>@a.Title &nbsp;&nbsp;&nbsp; • &nbsp;&nbsp;&nbsp; </span>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="modern-card">
+        <div class="card-header-clean">
+            <h5 class="section-title">Daily Verse</h5>
+        </div>
+
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PL4rXWom6XpZExGQH-bAcxQ9nseXPtMq_N"
+                    frameborder="0"
+                    allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <div class="modern-card">
+        <div class="card-header-clean">
+            <h5 class="section-title">Special Songs</h5>
+        </div>
+
+        <div class="video-wrapper">
+            <iframe src="https://www.youtube.com/embed/videoseries?list=PL4rXWom6XpZFnOMJ7P_TY449gqPMnBouz"
+                    frameborder="0"
+                    allowfullscreen>
+            </iframe>
+        </div>
+    </div>
+
+    <div class="modern-card">
+        <div class="card-header-clean">
+            <h5 class="section-title">About Us</h5>
+        </div>
+
+        <div style="padding: 10px;">
+            <p style="white-space: pre-line; line-height:1.6; color:#333;">
+                இயேசு கிறிஸ்துவின் நாமத்தில் உங்கள் யாவருக்கும் அன்பின் வாழ்த்துக்கள்,
+
+                நான் உங்கள் Bro.Alex 16/11/1978 ஆம் ஆண்டு திரு.James திருமதி.Selvi தம்பதியினருக்கு மூத்த மகனாக தூத்துக்குடி பட்டணத்தில் பிறந்து, 1996ல் பள்ளிப்படிப்பை தூத்துக்குடியில் முடித்து, 1999ல் கல்லூரி படிப்பை மதுரையில் முடித்து, 2015 வரை ஐக்கிய அரபு தேசத்தில் வேலை செய்து கொண்டிருந்தேன்.
+
+                இதற்கிடையில் 1993 ஆம் ஆண்டு தேவனுடைய மகத்தான கிருபையால் இரட்சிக்கப்பட்டு உன்னதமான ஆவிக்குரிய மற்றும் ஊழியம் செய்யக்கூடிய அனுபவங்களை பெற்றேன். அப்பொழுது 2012 ஆம் ஆண்டு உன்னதமான தேவனுடைய ஊழிய அழைப்பைப் பெற்று 27/08/2015 முதல் முழு நேரமாக மதுரை பட்டணத்தில் இருந்து கொண்டு அநேக இடங்களுக்கு சென்று ஊழியம் செய்து கொண்டிருக்கிறேன். என்னோடு கூட இந்த ஊழியங்களில் எனது மனைவி A.Selvia மூத்த மகன் Issac A Samuel இளைய மகன் Winfred A Samuel இணைந்து செயல்படுகிறார்கள்.
+
+                தேவன் கொடுத்த இந்த உன்னதமான ஊழிய அழைப்பிற்கு இணங்க அப்போஸ்தலர் 13:47ன்படி சுவிசேஷ ஊழியத்தையும், வெளிப்படுத்தல் 14:6ன்படி ஆராதனை ஊழியத்தையும் செய்து வருகிறேன். மேலும் 2022 ஆம் ஆண்டு தேவனுடைய வழி நடத்துதலின்படி மதுரையில் பெத்தேல் ஆராதனை மையத்தை கட்டி அதில் துதி ஆராதனை,  பல்வேறு ஜெபங்கள், ஞாயிறு பள்ளி, வாலிபர் கூடுகை, பயிற்சி கருத்தரங்குகள்... போன்ற அநேக ஊழியங்களை செய்து வருகிறோம். இந்த ஊழியங்களுக்காக ஜெபியுங்கள். நீங்களும் இந்த ஊழியங்களில் எங்களோடு கூட இணைந்து கொள்ள உங்களை அன்புடன் அழைக்கிறோம். கர்த்தர் தாமே உங்களை ஆசீர்வதிப்பாராக.
+            </p>
+
+            <div style="margin-top: 16px; text-align: right; font-weight:600;">
+                Bro. Alex
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@code {
+    private List<MinistryPost> announcements = new();
+    private bool announcementsLoaded = false;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var posts = await Db.GetPostsAsync();
+            announcements = posts
+                .Where(p => p.Type == "announcement")
+                .OrderByDescending(p => p.DatePosted)
+                .Take(5)
+                .ToList();
+        }
+        catch
+        {
+            announcements = new();
+        }
+        finally
+        {
+            announcementsLoaded = true;
+        }
+    }
+}

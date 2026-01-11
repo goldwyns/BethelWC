@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <IsFirstTimeProjectOpen>False</IsFirstTimeProjectOpen>
+    <ActiveDebugFramework>net9.0-android</ActiveDebugFramework>
+    <ActiveDebugProfile>Android Emulator</ActiveDebugProfile>
+    <SelectedPlatformGroup>Emulator</SelectedPlatformGroup>
+    <Source>D:\BethelWC\Resources\AppIcon\appicon.png</Source>
+    <SmallTileSource>D:\BethelWC\Resources\AppIcon\appicon.png</SmallTileSource>
+    <MediumTileSource>D:\BethelWC\Resources\AppIcon\appicon.png</MediumTileSource>
+    <WideTileSource>D:\BethelWC\Resources\AppIcon\appicon.png</WideTileSource>
+    <LargeTileSource>D:\BethelWC\Resources\AppIcon\appicon.png</LargeTileSource>
+    <AppIconSource>D:\BethelWC\Resources\AppIcon\appicon.png</AppIconSource>
+    <SplashScreenSource>D:\BethelWC\Resources\AppIcon\appicon.png</SplashScreenSource>
+    <PackageLogoSource>D:\BethelWC\Resources\AppIcon\appicon.png</PackageLogoSource>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Release|net9.0-android|AnyCPU'">
+    <DebuggerFlavor>ProjectDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net9.0-android|AnyCPU'">
+    <DebuggerFlavor>ProjectDebugger</DebuggerFlavor>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Update="App.xaml">
+      <SubType>Designer</SubType>
+    </None>
+    <None Update="MainPage.xaml">
+      <SubType>Designer</SubType>
+    </None>
+    <None Update="Platforms\Windows\App.xaml">
+      <SubType>Designer</SubType>
+    </None>
+    <None Update="Platforms\Windows\Package.appxmanifest">
+      <SubType>Designer</SubType>
+    </None>
+  </ItemGroup>
+</Project>

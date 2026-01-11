@@ -1,0 +1,25 @@
+@page "/firebase-test"
+
+@inject FirebaseService Db
+
+<h3>Firebase Test</h3>
+
+<button class="btn btn-primary"
+        @onclick="TestRead">
+    Test READ
+</button>
+
+<p>@status</p>
+
+@code {
+    string status = "Idle";
+
+    async Task TestRead()
+    {
+        status = "Reading…";
+
+        var posts = await Db.GetPostsAsync();
+
+        status = $"Read completed. Count = {posts.Count}";
+    }
+}

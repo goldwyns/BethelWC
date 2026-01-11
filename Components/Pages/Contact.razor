@@ -1,0 +1,142 @@
+﻿@page "/contact"
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+<style>
+    .icon-call {
+        background: #f3e8ff;
+        color: #7e22ce;
+    }
+    /* Purple */
+</style>
+
+<div class="page-container">
+
+    <div class="page-header">
+        <h2 class="page-title">Get in Touch</h2>
+        <div class="page-subtitle">We are here to pray and connect with you</div>
+    </div>
+
+    <div class="action-card" @onclick="CallMinistry">
+        <div class="icon-box icon-call">
+            📞
+        </div>
+        <div class="card-content">
+            <h5 class="card-title">Call Us</h5>
+            <p class="card-desc">Speak with us directly.</p>
+        </div>
+        <div>
+            <span style="color:#d1d5db; font-size:1.5rem;">›</span>
+        </div>
+    </div>
+
+    <div class="action-card" @onclick="OpenWhatsApp">
+        <div class="icon-box icon-whatsapp">
+            💬
+        </div>
+        <div class="card-content">
+            <h5 class="card-title">WhatsApp</h5>
+            <p class="card-desc">Send a prayer message.</p>
+        </div>
+        <div>
+            <span style="color:#d1d5db; font-size:1.5rem;">›</span>
+        </div>
+    </div>
+
+    
+
+    <div class="action-card" @onclick="OpenMap">
+        <div class="icon-box icon-map">
+            📍
+        </div>
+        <div class="card-content">
+            <h5 class="card-title">Visit Us</h5>
+            <p class="card-desc">
+                36, Ansari Nagar 1st St,<br />
+                Madurai – 625010
+            </p>
+        </div>
+        <div>
+            <span style="color:#d1d5db; font-size:1.5rem;">›</span>
+        </div>
+    </div>
+
+    <div class="action-card" @onclick="OpenGPay">
+        <div class="icon-box icon-give">
+            💝
+        </div>
+        <div class="card-content">
+            <h5 class="card-title">Support</h5>
+            <p class="card-desc">If God speaks, please offer via UPI / GPay.</p>
+        </div>
+        <div>
+            <span style="color:#d1d5db; font-size:1.5rem;">›</span>
+        </div>
+    </div>
+
+    <div class="admin-footer">
+        <button class="admin-link" @onclick="AdminLogin">
+            🔒 Staff Access
+        </button>
+    </div>
+
+</div>
+
+@code {
+    private const string PhoneNumber = "9003783479";
+
+    async Task CallMinistry()
+    {
+        // This triggers the native phone dialer
+        var url = $"tel:{PhoneNumber}";
+        await OpenUrl(url);
+    }
+
+    async Task OpenWhatsApp()
+    {
+        var url = $"https://wa.me/91{PhoneNumber}";
+        await OpenUrl(url);
+    }
+
+    async Task OpenMap()
+    {
+        var url = "https://maps.google.com/maps?q=9.9225256%2C78.1035075&z=17&hl=en";
+        await OpenUrl(url);
+    }
+
+    async Task OpenGPay()
+    {
+        var url = "upi://pay";
+        await OpenUrl(url);
+    }
+
+    async Task AdminLogin()
+    {
+        var pin = await JS.InvokeAsync<string>("prompt", "Enter Admin PIN");
+
+        if (pin == "777")
+        {
+            Nav.NavigateTo("/admin");
+        }
+        else if (!string.IsNullOrEmpty(pin))
+        {
+            await JS.InvokeVoidAsync("alert", "Invalid PIN");
+        }
+    }
+
+    async Task OpenUrl(string url)
+    {
+        try
+        {
+#if ANDROID || IOS
+                await Launcher.Default.OpenAsync(url);
+#else
+            await JS.InvokeVoidAsync("window.open", url, "_blank");
+#endif
+        }
+        catch
+        {
+            await JS.InvokeVoidAsync("alert", "Could not open the application.");
+        }
+    }
+}
